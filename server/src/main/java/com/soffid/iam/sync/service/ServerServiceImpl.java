@@ -133,6 +133,7 @@ import com.soffid.iam.sync.service.server.Compile3;
 import com.soffid.iam.sync.tools.ConfigurationManager;
 import com.soffid.iam.sync.tools.JarExtractor;
 import com.soffid.iam.sync.service.server.Compile4;
+import com.soffid.iam.sync.service.server.Compile5;
 import com.soffid.iam.utils.ConfigurationCache;
 import com.soffid.iam.utils.Security;
 
@@ -976,8 +977,10 @@ public class ServerServiceImpl extends ServerServiceBase {
 			c = new Compile2();
 		else if ("3".equals(version))
 			c = new Compile3();
-		else
+		else if ("4".equals(version))
 			c = new Compile4();
+		else
+			c = new Compile5();
 
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		try {

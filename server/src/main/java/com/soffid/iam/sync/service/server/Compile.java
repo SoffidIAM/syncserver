@@ -130,7 +130,7 @@ public class Compile {
     }
 
 
-	private void doCompileApplication(Element javaApplication, DataOutputStream out) throws IOException {
+	protected void doCompileApplication(Element javaApplication, DataOutputStream out) throws IOException {
 		out.write('J');
 		Attribute name = javaApplication.attribute("cmdLine"); 
 		if (name != null)
@@ -174,7 +174,7 @@ public class Compile {
 
 
 
-	private void doCompileComponent(Element component, DataOutputStream out) throws IOException {
+	protected void doCompileComponent(Element component, DataOutputStream out) throws IOException {
 		out.write('j');
 		if (component.attribute("check") != null
 				&& "partial".equals(component.attribute("check").getValue()))
